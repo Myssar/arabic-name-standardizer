@@ -77,7 +77,7 @@ Sensitive password, payment, PIN, CVV, one-time-code, and similar fields are exc
     ├── i18n/         # Arabic and English interface strings
     ├── options/      # Approved spellings and settings
     ├── popup/        # Single-name interface
-    ├── theme/        # Shared UniPanel blueprint styles, drawings and IBM Plex Sans Arabic
+    ├── theme/        # UniPanel blueprint styles, logo, letter rain, IBM Plex Sans Arabic
     └── welcome/      # First-run page
 ```
 

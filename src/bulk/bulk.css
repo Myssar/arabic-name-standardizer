@@ -34,7 +34,8 @@ body { background: var(--surface); overflow: hidden; }
   color: var(--label-3);
   padding: .6rem .6rem .35rem;
 }
-.side-brand { padding: .35rem .6rem .7rem; margin-bottom: .2rem; border-bottom: .5px solid var(--sep); }
+.side-brand .logo { flex: 0 0 auto; border-radius: 8px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.5), 0 4px 12px -4px rgba(0,0,0,.4); }
+.side-brand { display: flex; align-items: center; gap: .6rem; padding: .35rem .6rem .7rem; margin-bottom: .2rem; border-bottom: .5px solid var(--sep); }
 .side-brand .bp-mark { display: block; direction: ltr; text-align: start; font-size: .7rem; }
 .side-brand strong { display: block; font-size: .95rem; font-weight: 600; margin-top: .15rem; }
 

@@ -16,9 +16,10 @@ body { background: var(--grouped); }
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 2.2rem;
 }
-.hero-in img {
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 10px 30px -10px rgba(0,0,0,.45);
+.hero-in .logo {
+  display: block; margin: 0 auto;
+  border-radius: 17px;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.5), 0 12px 32px -10px rgba(0,0,0,.5);
 }
 .hero-in h1 { font-size: 2rem; margin-top: 1rem; }
 .lede {

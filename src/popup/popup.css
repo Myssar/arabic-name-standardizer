@@ -12,6 +12,8 @@ body { width: 25rem; }
   gap: .8rem;
   padding: .7rem .9rem .75rem;
 }
+.head .logo { flex: 0 0 auto; border-radius: 8px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.5), 0 4px 12px -4px rgba(0,0,0,.4); }
+.head-text { flex: 1; min-width: 0; }
 .head h1 { font-size: 1rem; font-weight: 600; margin-top: .1rem; }
 .head .bp-mark { display: block; direction: ltr; text-align: start; font-size: .72rem; }
 .tagline { display: none; }          /* the name of the tool says enough here */

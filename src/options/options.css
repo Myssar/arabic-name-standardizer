@@ -13,6 +13,8 @@ body { background: var(--grouped); }
   display: flex; align-items: flex-start; justify-content: space-between;
   gap: 1.2rem; flex-wrap: wrap;
 }
+.band .logo { flex: 0 0 auto; border-radius: 13px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.5), 0 8px 24px -10px rgba(0,0,0,.45); }
+.band-text { flex: 1; min-width: 16rem; }
 .band h1 { margin: .25rem 0 .3rem; font-size: 1.7rem; }
 .band .bp-mark { margin: 0; font-size: .82rem; }
 .band-lede { margin: 0; max-width: 46rem; color: rgba(255,255,255,.78); }
