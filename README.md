@@ -77,7 +77,7 @@ Sensitive password, payment, PIN, CVV, one-time-code, and similar fields are exc
     ├── i18n/         # Arabic and English interface strings
     ├── options/      # Approved spellings and settings
     ├── popup/        # Single-name interface
-    ├── theme/        # Shared visual styles
+    ├── theme/        # UniPanel blueprint styles, logo, letter rain, IBM Plex Sans Arabic
     └── welcome/      # First-run page
 ```
 
@@ -93,7 +93,7 @@ find . -name '*.js' -print0 | xargs -0 -n1 node --check
 
 ## Version
 
-Current release: **3.0.0**
+Current release: **3.1.0** — UniPanel blueprint interface.
 
 ## License
 

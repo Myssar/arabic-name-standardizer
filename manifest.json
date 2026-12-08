@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Arabic Name Standardizer",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "One standard English spelling for Arabic names. Works inside any form field, one name at a time, or a whole spreadsheet.",
   "minimum_chrome_version": "103",
   "icons": {

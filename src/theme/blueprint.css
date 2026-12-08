@@ -1,0 +1,49 @@
+/**
+ * Blueprint hero: drafting grid with Arabic letters falling like rain.
+ * Panel colours come from .bp in theme.css; drops are made by rain.js.
+ */
+
+.bp-hero { overflow: hidden; }
+.bp-hero.bp { background-image: none; }
+
+/* Grid and rain both fade to ~35% behind the centre so the title stays clean. */
+.bp-grid, .rain {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 35%, rgba(0,0,0,.35) 65%, #000 100%);
+          mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 35%, rgba(0,0,0,.35) 65%, #000 100%);
+}
+.bp-grid {
+  z-index: -2;
+  background-image: var(--grid);
+  background-size: var(--grid-size);
+  background-position: center top;
+}
+.rain { z-index: -1; overflow: hidden; }
+
+.rain span {
+  position: absolute; top: 0;
+  left: var(--x);
+  font: 600 var(--size)/1 var(--ar);
+  color: #fff;
+  opacity: var(--alpha);
+  filter: blur(var(--blur));
+  will-change: transform;
+  transform: translate(-50%, -120%);
+}
+.rain .drop {
+  animation: rain-fall var(--dur) linear var(--delay) infinite;
+}
+
+/* Fall straight down; fade in under the top edge, thin out before the bottom. */
+@keyframes rain-fall {
+  0%   { transform: translate(-50%, -120%); opacity: 0; }
+  8%   { opacity: var(--alpha); }
+  85%  { opacity: var(--alpha); }
+  100% { transform: translate(-50%, var(--fall, 420px)); opacity: 0; }
+}
+.bp-hero .rain { --fall: 420px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rain .drop { animation: none; }
+  .rain span { top: var(--y); transform: translate(-50%, -50%); }
+}

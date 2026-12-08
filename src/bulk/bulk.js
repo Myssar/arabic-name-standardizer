@@ -43,11 +43,7 @@ const state = {
   selected: null,           // index into result.rows
 };
 
-const MALFORMED = () => t['bulk.malformed'] ?? (
-  document.documentElement.lang === 'ar'
-    ? 'البيانات فيها علامات اقتباس غير مغلقة أو صفوف غير مرتبة، فقُرئت حرفياً حتى لا يضيع أي اسم. راجع الصفوف قبل استخدامها.'
-    : 'This data had unbalanced quotation marks or out-of-order rows, so it was read literally to avoid losing anyone. Check the rows before using them.'
-);
+const MALFORMED = () => t['bulk.malformed'];
 
 // ---------------------------------------------------------------------------
 // Loading

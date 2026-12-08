@@ -7,8 +7,10 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header class="head">
-    <div>
+  <header class="head bp">
+    <img class="logo" src="../theme/logo.svg" alt="" width="34" height="34">
+    <div class="head-text">
+      <span class="bp-mark" dir="ltr">Arabic → Latin · ICAO</span>
       <h1 data-i18n="app.name"></h1>
       <p class="muted tagline" data-i18n="app.tagline"></p>
     </div>
@@ -21,7 +23,7 @@
               data-i18n-attr="placeholder:popup.placeholder"></textarea>
   </label>
 
-  <section id="result" class="dotbox dotbox--strong result" hidden aria-live="polite">
+  <section id="result" class="result" hidden aria-live="polite">
     <p class="label" data-i18n="popup.result"></p>
     <div class="result-row">
       <output id="standard" class="standard"></output>

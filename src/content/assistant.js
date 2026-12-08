@@ -240,11 +240,11 @@
     .apply {
       flex: 0 0 auto; cursor: pointer;
       font-family: inherit; font-size: 13px; font-weight: 600;
-      color: #ffffff; background: #5f7f6e;
+      color: #ffffff; background: #466372;
       border: 0; border-radius: 9px;
       padding: 6px 15px; white-space: nowrap;
     }
-    .apply:hover { background: #4d6a5b; }
+    .apply:hover { background: #384f5b; }
     @media (prefers-color-scheme: dark) {
       .card { background: #1c1c1e; border-color: rgba(235,235,245,.18); }
       .label { color: rgba(235,235,245,.62); }

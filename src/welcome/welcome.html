@@ -4,24 +4,31 @@
   <meta charset="utf-8">
   <title data-i18n="welcome.title"></title>
   <link rel="stylesheet" href="../theme/theme.css">
+  <link rel="stylesheet" href="../theme/blueprint.css">
   <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
+
+<header class="bp bp-hero" id="hero">
+  <div class="bp-grid" aria-hidden="true"></div>
+
+  <div class="hero-in">
+    <div class="hero-top">
+      <span class="bp-mark" dir="ltr">Fig. 1 · Arabic → Latin</span>
+      <div class="lang-toggle" id="lang"></div>
+    </div>
+    <img class="logo" src="../theme/logo.svg" alt="" width="76" height="76">
+    <h1 data-i18n="welcome.title"></h1>
+    <p class="lede" data-i18n="welcome.lede"></p>
+  </div>
+</header>
+
 <main class="page">
 
-  <header class="hero">
-    <img src="../../icons/icon128.png" alt="" width="72" height="72">
-    <div>
-      <h1 data-i18n="welcome.title"></h1>
-      <p class="muted lede" data-i18n="welcome.lede"></p>
-    </div>
-    <div class="lang-toggle" id="lang"></div>
-  </header>
-
-  <section class="dotbox dotbox--tint demo">
-    <div class="demo-row"><span class="ar">محمد</span><span class="arrow">←</span><span class="en">Muhammad</span></div>
-    <div class="demo-row"><span class="ar">عبد الرحمن</span><span class="arrow">←</span><span class="en">Abdulrahman</span></div>
-    <div class="demo-row"><span class="ar">فاطمة الزهراء</span><span class="arrow">←</span><span class="en">Fatima Al-Zahraa</span></div>
+  <section class="dotbox demo">
+    <div class="demo-row"><span class="ar">محمد</span><span class="arrow" aria-hidden="true"></span><span class="en">Muhammad</span></div>
+    <div class="demo-row"><span class="ar">عبد الرحمن</span><span class="arrow" aria-hidden="true"></span><span class="en">Abdulrahman</span></div>
+    <div class="demo-row"><span class="ar">فاطمة الزهراء</span><span class="arrow" aria-hidden="true"></span><span class="en">Fatima Al-Zahraa</span></div>
   </section>
 
   <section class="steps">
@@ -30,7 +37,7 @@
     <div class="dotbox step"><span class="n">3</span><p data-i18n="welcome.step3"></p></div>
   </section>
 
-  <section class="dotbox dotbox--strong privacy">
+  <section class="dotbox privacy">
     <h2 data-i18n="welcome.privacy"></h2>
     <p class="muted" data-i18n="welcome.privacyBody"></p>
   </section>
