@@ -4,24 +4,78 @@
   <meta charset="utf-8">
   <title data-i18n="welcome.title"></title>
   <link rel="stylesheet" href="../theme/theme.css">
+  <link rel="stylesheet" href="../theme/blueprint.css">
   <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
+
+<header class="bp bp-hero" id="hero">
+  <div class="bp-grid" aria-hidden="true"></div>
+
+  <!-- Left: the engine — gear, right triangle, letter rules being written. -->
+  <div class="bp-side left" aria-hidden="true">
+    <svg viewBox="0 0 330 230" preserveAspectRatio="xMinYMid meet">
+      <g class="bp-gear">
+        <path data-gear="92 92 58 14 6"></path>
+        <circle cx="92" cy="92" r="40" class="bp-thin"></circle>
+        <circle cx="92" cy="92" r="12"></circle>
+        <circle cx="92" cy="92" r="2.2" class="bp-fill"></circle>
+      </g>
+      <path d="M20 92H164M92 20V164" class="bp-dash"></path>
+      <path d="M34 14V24M150 14V24M34 19H150" class="bp-thin"></path>
+      <text x="74" y="11" class="bp-t">Ø 128</text>
+      <path d="M176 206H292V138Z"></path>
+      <path d="M280 206V194H292" class="bp-thin"></path>
+      <path d="M200 206A24 24 0 0 0 198 197" class="bp-thin"></path>
+      <text x="228" y="222" class="bp-t">b</text>
+      <text x="298" y="176" class="bp-t">a</text>
+      <text x="222" y="164" class="bp-t">c</text>
+      <text x="206" y="201" class="bp-t">θ</text>
+      <text x="184" y="44" class="bp-t bp-write">ḥ · kh · ʿ · gh</text>
+      <text x="184" y="72" class="bp-t bp-write w2">a² + b² = c²</text>
+    </svg>
+  </div>
+
+  <!-- Right: identity — orbits around one name, a DNA helix. -->
+  <div class="bp-side right" aria-hidden="true">
+    <svg viewBox="0 0 330 230" preserveAspectRatio="xMaxYMid meet">
+      <circle cx="150" cy="104" r="9"></circle>
+      <circle cx="150" cy="104" r="3" class="bp-fill"></circle>
+      <g transform="rotate(-18 150 104)">
+        <path data-orbit-path="o1 150 104 58 22" class="bp-thin"></path>
+        <path data-orbit-path="o2 150 104 104 40" class="bp-thin"></path>
+        <circle r="4" class="bp-fill" data-orbit="o1" data-dur="14" data-at=".55"></circle>
+        <circle r="3" class="bp-fill" data-orbit="o2" data-dur="32" data-at=".1"></circle>
+      </g>
+      <path data-orbit-path="o3 150 104 26 74" class="bp-dash"></path>
+      <circle r="2.5" class="bp-fill" data-orbit="o3" data-dur="22" data-at=".3"></circle>
+      <path d="M40 40h8M44 36v8M226 26h6M229 23v6M60 176h6M63 173v6" class="bp-thin"></path>
+      <g class="bp-dna">
+        <path d="M292.0 40L296.6 44L300.8 48L304.1 52L306.3 56L307.0 60L306.3 64L304.1 68L300.8 72L296.6 76L292.0 80L287.4 84L283.2 88L279.9 92L277.7 96L277.0 100L277.7 104L279.9 108L283.2 112L287.4 116L292.0 120L296.6 124L300.8 128L304.1 132L306.3 136L307.0 140L306.3 144L304.1 148L300.8 152L296.6 156L292.0 160L287.4 164L283.2 168L279.9 172L277.7 176L277.0 180L277.7 184L279.9 188L283.2 192L287.4 196L292.0 200"></path>
+        <path d="M292.0 40L287.4 44L283.2 48L279.9 52L277.7 56L277.0 60L277.7 64L279.9 68L283.2 72L287.4 76L292.0 80L296.6 84L300.8 88L304.1 92L306.3 96L307.0 100L306.3 104L304.1 108L300.8 112L296.6 116L292.0 120L287.4 124L283.2 128L279.9 132L277.7 136L277.0 140L277.7 144L279.9 148L283.2 152L287.4 156L292.0 160L296.6 164L300.8 168L304.1 172L306.3 176L307.0 180L306.3 184L304.1 188L300.8 192L296.6 196L292.0 200"></path>
+        <path d="M302.6 50H281.4M307.0 60H277.0M302.6 70H281.4M281.4 90H302.6M277.0 100H307.0M281.4 110H302.6M302.6 130H281.4M307.0 140H277.0M302.6 150H281.4M281.4 170H302.6M277.0 180H307.0M281.4 190H302.6" class="bp-thin"></path>
+      </g>
+      <text x="14" y="214" class="bp-t bp-write w3">محمد → Muhammad</text>
+    </svg>
+  </div>
+
+  <div class="hero-in">
+    <div class="hero-top">
+      <span class="bp-mark" dir="ltr">Fig. 1 · Arabic → Latin</span>
+      <div class="lang-toggle" id="lang"></div>
+    </div>
+    <img src="../../icons/icon128.png" alt="" width="64" height="64">
+    <h1 data-i18n="welcome.title"></h1>
+    <p class="lede" data-i18n="welcome.lede"></p>
+  </div>
+</header>
+
 <main class="page">
 
-  <header class="hero">
-    <img src="../../icons/icon128.png" alt="" width="72" height="72">
-    <div>
-      <h1 data-i18n="welcome.title"></h1>
-      <p class="muted lede" data-i18n="welcome.lede"></p>
-    </div>
-    <div class="lang-toggle" id="lang"></div>
-  </header>
-
-  <section class="dotbox dotbox--tint demo">
-    <div class="demo-row"><span class="ar">محمد</span><span class="arrow">←</span><span class="en">Muhammad</span></div>
-    <div class="demo-row"><span class="ar">عبد الرحمن</span><span class="arrow">←</span><span class="en">Abdulrahman</span></div>
-    <div class="demo-row"><span class="ar">فاطمة الزهراء</span><span class="arrow">←</span><span class="en">Fatima Al-Zahraa</span></div>
+  <section class="dotbox demo">
+    <div class="demo-row"><span class="ar">محمد</span><span class="arrow" aria-hidden="true"></span><span class="en">Muhammad</span></div>
+    <div class="demo-row"><span class="ar">عبد الرحمن</span><span class="arrow" aria-hidden="true"></span><span class="en">Abdulrahman</span></div>
+    <div class="demo-row"><span class="ar">فاطمة الزهراء</span><span class="arrow" aria-hidden="true"></span><span class="en">Fatima Al-Zahraa</span></div>
   </section>
 
   <section class="steps">
@@ -30,7 +84,7 @@
     <div class="dotbox step"><span class="n">3</span><p data-i18n="welcome.step3"></p></div>
   </section>
 
-  <section class="dotbox dotbox--strong privacy">
+  <section class="dotbox privacy">
     <h2 data-i18n="welcome.privacy"></h2>
     <p class="muted" data-i18n="welcome.privacyBody"></p>
   </section>

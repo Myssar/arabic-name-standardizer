@@ -99,9 +99,11 @@ function renderOverlay(result) {
 
   const host = document.createElement('div');
   host.id = HOST_ID;
+  // `all:initial` must come first: placed last, it resets the positioning that
+  // precedes it and the card ends up in the page flow instead of pinned.
   host.style.cssText = [
-    'position:fixed', 'z-index:2147483647', 'top:16px', 'right:16px',
     'all:initial',
+    'position:fixed', 'z-index:2147483647', 'top:16px', 'right:16px',
   ].join(';');
 
   // Shadow DOM so the host page's stylesheet cannot distort the overlay.
@@ -112,12 +114,19 @@ function renderOverlay(result) {
     .card {
       font: 14px/1.55 "SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
       background: #fff; color: #1c1c1e; width: 320px; padding: 12px 14px;
-      border: 1px solid rgba(60,60,67,.16); border-radius: 14px;
+      border: 1px solid rgba(70,99,114,.25); border-radius: 14px; overflow: hidden;
       box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px -10px rgba(0,0,0,.22);
       box-sizing: border-box;
     }
-    .head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-    .title { font-size:12px; color:rgba(60,60,67,.62); }
+    .head {
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      margin:-12px -14px 10px; padding:8px 14px; border-radius:13px 13px 0 0;
+      background-color:#466372;
+      background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+      background-size:16px 16px;
+    }
+    .title { font:italic 12px/1.3 Georgia,serif; color:rgba(255,255,255,.82); }
+    .head .close { color:rgba(255,255,255,.7); }
     .close { cursor:pointer; border:0; background:none; font-size:15px; line-height:1; color:rgba(60,60,67,.32); padding:0 2px; }
     .src { direction:rtl; text-align:right; font-size:15px; color:rgba(60,60,67,.62); margin-bottom:6px; }
     .out {
@@ -128,9 +137,9 @@ function renderOverlay(result) {
     .row { display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
     button.copy {
       font:inherit; font-size:13px; padding:6px 15px; cursor:pointer;
-      border:0; border-radius:9px; background:#5f7f6e; color:#fff; font-weight:600;
+      border:0; border-radius:9px; background:#466372; color:#fff; font-weight:600;
     }
-    button.copy:hover { background:#4d6a5b; }
+    button.copy:hover { background:#384f5b; }
     .empty { color:rgba(60,60,67,.62); }
   `;
 
@@ -139,8 +148,12 @@ function renderOverlay(result) {
 
   if (!result.ok) {
     card.innerHTML = `
-      <div class="head"><span class="title">Arabic Name Standardizer</span></div>
+      <div class="head">
+        <span class="title">Arabic Name Standardizer</span>
+        <button class="close" aria-label="Close">&times;</button>
+      </div>
       <div class="empty">No Arabic name found in the selection.</div>`;
+    card.querySelector('.close').addEventListener('click', () => host.remove());
   } else {
     card.innerHTML = `
       <div class="head">

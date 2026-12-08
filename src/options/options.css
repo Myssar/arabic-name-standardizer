@@ -4,20 +4,26 @@
  */
 
 body { background: var(--grouped); }
-.page { max-width: 60rem; margin: 0 auto; padding: 2rem 1.4rem 4rem; }
+.page { max-width: 60rem; margin: -1.4rem auto 0; padding: 0 1.4rem 4rem; position: relative; }
 
-.head {
+/* Blueprint band across the top, the cards overlap its lower edge. */
+.band-in {
+  max-width: 60rem; margin: 0 auto;
+  padding: 1.6rem 1.4rem 3rem;
   display: flex; align-items: flex-start; justify-content: space-between;
-  gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.4rem;
+  gap: 1.2rem; flex-wrap: wrap;
 }
-.head h1 { margin: .2rem 0 .3rem; }
+.band h1 { margin: .25rem 0 .3rem; font-size: 1.7rem; }
+.band .bp-mark { margin: 0; font-size: .82rem; }
+.band-lede { margin: 0; max-width: 46rem; color: rgba(255,255,255,.78); }
 
 .small { font-size: .88rem; }
-.msg { margin: .6rem 0 0; font-size: .88rem; color: var(--sage-d); }
+.msg { margin: .6rem 0 0; font-size: .88rem; color: var(--brand-d); }
 .msg[data-error="true"] { color: var(--danger); }
 
 /* Everything sits on a white card; the page behind it is grouped grey. */
-.dotbox, .card { box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+.dotbox, .card { border: .5px solid var(--sep); box-shadow: 0 1px 2px rgba(29, 42, 49, .05); }
+.assist-row { box-shadow: var(--shadow); }
 
 /* ------------------------------------------------------------ assistant row */
 
@@ -28,7 +34,7 @@ body { background: var(--grouped); }
 .assist-row p { margin: .2rem 0 0; max-width: 46rem; color: var(--label-2); font-size: .9rem; }
 
 .switch { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; white-space: nowrap; }
-.switch input { width: 1.05rem; height: 1.05rem; accent-color: var(--sage); }
+.switch input { width: 1.05rem; height: 1.05rem; accent-color: var(--brand); }
 
 /* --------------------------------------------------------------- add a name */
 

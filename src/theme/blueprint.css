@@ -1,0 +1,56 @@
+/**
+ * Blueprint hero: grid + two slow line drawings at the sides.
+ * Used on the welcome page; the same .bp panel colours come from theme.css.
+ */
+
+.bp-hero { overflow: hidden; }
+
+/* The grid fades to 35% behind the centre so the title stays clean. */
+.bp-hero.bp { background-image: none; }
+.bp-grid {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: var(--grid);
+  background-size: var(--grid-size);
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 35%, rgba(0,0,0,.35) 65%, #000 100%);
+          mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 35%, rgba(0,0,0,.35) 65%, #000 100%);
+}
+
+.bp-side {
+  position: absolute; top: 40px; bottom: 20px;
+  width: min(330px, 24%);
+  z-index: -1; pointer-events: none;
+}
+.bp-side.left { left: 0; }
+.bp-side.right { right: 0; }
+.bp-side svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bp-side svg * {
+  fill: none; stroke: rgba(255,255,255,.34); stroke-width: 1.1;
+  stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+}
+.bp-side .bp-thin { stroke: rgba(255,255,255,.24); stroke-width: .8; }
+.bp-side .bp-dash { stroke: rgba(255,255,255,.2); stroke-width: .8; stroke-dasharray: 3 4; }
+.bp-side .bp-fill { fill: rgba(255,255,255,.45); stroke: none; }
+.bp-side .bp-t { fill: rgba(255,255,255,.45); stroke: none; font: italic 15px/1 Georgia, serif; }
+/* Formulas are always left-to-right, even on an Arabic page. */
+.bp-side text { direction: ltr; unicode-bidi: isolate; }
+
+.bp-gear { transform-box: view-box; transform-origin: 92px 92px; animation: bp-turn 60s linear infinite; }
+.bp-dna  { transform-box: view-box; transform-origin: 292px 120px; animation: bp-twist 7s ease-in-out infinite alternate; }
+.bp-write { clip-path: inset(-4px 100% -4px 0); animation: bp-write 12s linear infinite; animation-delay: var(--wd, 0s); }
+.bp-write.w2 { --wd: 4s; }
+.bp-write.w3 { --wd: 8s; }
+
+@keyframes bp-turn  { to { transform: rotate(360deg); } }
+@keyframes bp-twist { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+@keyframes bp-write {
+  0%, 3%   { clip-path: inset(-4px 100% -4px 0); opacity: 1; }
+  25%, 85% { clip-path: inset(-4px 0 -4px 0); opacity: 1; }
+  95%, 100%{ clip-path: inset(-4px 0 -4px 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-gear, .bp-dna { animation: none; }
+  .bp-write { animation: none; clip-path: none; }
+}
+@media (max-width: 1000px) { .bp-side { display: none; } }

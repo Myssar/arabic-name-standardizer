@@ -15,7 +15,11 @@
 <div class="app" id="app">
 
   <!-- ---------------------------------------------------------- sidebar -->
-  <aside class="side">
+  <aside class="side bp">
+    <div class="side-brand">
+      <span class="bp-mark" dir="ltr">Arabic → Latin · ICAO</span>
+      <strong data-i18n="app.name"></strong>
+    </div>
     <div class="side-h" data-i18n="side.lists"></div>
     <button type="button" class="side-item is-on" id="nav-all">
       <span class="dot"></span>
@@ -104,7 +108,7 @@
     <div class="cols" id="cols" hidden>
       <span class="c-num">#</span>
       <span class="c-ar" data-i18n="bulk.colArabic"></span>
-      <span class="c-en">Standard form</span>
+      <span class="c-en" data-i18n="bulk.colStandard"></span>
       <span class="c-src" data-i18n="bulk.colSource"></span>
     </div>
     <div class="rows" id="rows" hidden></div>
@@ -128,7 +132,7 @@
     </div>
 
     <label class="ins-field">
-      <span class="ins-h">Standard form</span>
+      <span class="ins-h" data-i18n="bulk.colStandard"></span>
       <input type="text" id="ins-standard" class="latin" spellcheck="false">
     </label>
 

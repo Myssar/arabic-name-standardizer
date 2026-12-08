@@ -10,10 +10,10 @@ body { width: 25rem; }
 .head {
   display: flex; align-items: center; justify-content: space-between;
   gap: .8rem;
-  padding: .75rem .9rem;
-  border-bottom: .5px solid var(--sep);
+  padding: .7rem .9rem .75rem;
 }
-.head h1 { font-size: .95rem; font-weight: 600; }
+.head h1 { font-size: 1rem; font-weight: 600; margin-top: .1rem; }
+.head .bp-mark { display: block; direction: ltr; text-align: start; font-size: .72rem; }
 .tagline { display: none; }          /* the name of the tool says enough here */
 
 label.field { display: block; padding: .9rem .9rem 0; }
@@ -21,7 +21,12 @@ textarea { min-height: 3.2rem; font-size: 1.15rem; }
 
 /* ------------------------------------------------------------------ result */
 
-.result { padding: .9rem .9rem 0; background: transparent; border-radius: 0; }
+.result {
+  margin: .9rem .9rem 0; padding: .7rem .85rem .8rem;
+  border-radius: var(--r-md);
+  background: var(--brand-l);
+  border-inline-start: 3px solid var(--brand);
+}
 .result .label { margin-bottom: .25rem; }
 
 .result-row {
